@@ -759,26 +759,45 @@ details p{
   }
 }
 
-/* FOTO DA MÉDICA - SEÇÃO SOBRE */
+/* FOTO AO LADO DO TÍTULO SOBRE */
 
-.foto-medica {
-  float: right;
-  width: 160px;
-  height: 160px;
-  object-fit: cover;
-  object-position: center 32%;
-  border-radius: 12px;
-  margin: 0 0 12px 20px;
-  border: 2px solid var(--gold);
+.about-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
-/* FOTO RESPONSIVA PARA CELULAR */
+.about-heading__text {
+  min-width: 0;
+  flex: 1;
+}
 
-@media (max-width:640px) {
+.foto-medica {
+  width: 110px;
+  height: 110px;
+  flex-shrink: 0;
+  object-fit: cover;
+  object-position: center 32%;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  margin: 0;
+  display: block;
+}
+
+/* RESPONSIVO CELULAR */
+
+@media (max-width: 640px) {
   .foto-medica {
-    width: 110px;
-    height: 110px;
-    margin: 0 0 8px 12px;
-    border-radius: 10px;
+    width: 90px;
+    height: 90px;
+  }
+
+  .about-heading {
+    gap: 8px;
+  }
+
+  .about-heading__text h2 {
+    font-size: clamp(21px, 5.8vw, 28px);
   }
 }
